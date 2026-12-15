@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0161
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cropsupportservicecoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0161")
+  (:iri-base "https://itonami.cloud/ns/crop-support-service-coordination#")
+
+  (class :crop-support-service-coordination/ServiceOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:crop-support-service-coordination/DomainGovernedArtifact])
+    (:primary-key :crop-support-service-coordination/entityId)
+    (:required [:crop-support-service-coordination/entityId :crop-support-service-coordination/orderCode :crop-support-service-coordination/farmName :crop-support-service-coordination/cropType :crop-support-service-coordination/requestedOperation :crop-support-service-coordination/scheduledDate :crop-support-service-coordination/status])
+    (:invariant "No FieldSurvey or FieldWorkRecord may exist for a ServiceOrder where isRegistered is false.")
+    (:meaning "Hard gate ensuring no field work or survey proceeds before a service order is registered."))
+
+  (class :crop-support-service-coordination/FieldSurvey
+    (:extends [:kotoba/Resource])
+    (:implements [:crop-support-service-coordination/DomainGovernedArtifact])
+    (:primary-key :crop-support-service-coordination/entityId)
+    (:required [:crop-support-service-coordination/entityId :crop-support-service-coordination/surveyCode :crop-support-service-coordination/fieldLocation :crop-support-service-coordination/cropHealthFlag :crop-support-service-coordination/windSpeedKph :crop-support-service-coordination/soilMoisturePercent :crop-support-service-coordination/surveyTimestamp])
+    (:invariant "FieldWorkRecord with operationType 'spray' or 'pest-control' must have applicatorLicenseId non-empty and sprayerCalibrationVerified true.")
+    (:meaning "Hard gate requiring verified applicator license and sprayer calibration before spray or pest-control field work."))
+
+  (class :crop-support-service-coordination/TreatmentAdvice
+    (:extends [:kotoba/Resource])
+    (:implements [:crop-support-service-coordination/DomainGovernedArtifact])
+    (:primary-key :crop-support-service-coordination/entityId)
+    (:required [:crop-support-service-coordination/entityId :crop-support-service-coordination/adviceCode :crop-support-service-coordination/recommendedTreatment :crop-support-service-coordination/schedulingWindow :crop-support-service-coordination/windSpeedBufferZone :crop-support-service-coordination/preHarvestIntervalDays :crop-support-service-coordination/isSealed])
+    (:invariant "FieldWorkRecord completedAt must be at least preHarvestIntervalDays after TreatmentAdvice generatedAt, and windSpeedKph must be within windS")
+    (:meaning "Hard gate enforcing pre-harvest interval and wind speed buffer zone restrictions from treatment advice."))
+
+  (class :crop-support-service-coordination/FieldWorkRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:crop-support-service-coordination/DomainGovernedArtifact])
+    (:primary-key :crop-support-service-coordination/entityId)
+    (:required [:crop-support-service-coordination/entityId :crop-support-service-coordination/workCode :crop-support-service-coordination/operationType :crop-support-service-coordination/acreage :crop-support-service-coordination/serviceHours :crop-support-service-coordination/applicatorLicenseId :crop-support-service-coordination/sprayerCalibrationVerified])
+    (:invariant "FieldWorkRecord may not be created if the associated FieldSurvey cropHealthFlag is 'unresolved'.")
+    (:meaning "Hard gate blocking field work when crop health flag is unresolved."))
+
+  (class :crop-support-service-coordination/ComplianceAuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:crop-support-service-coordination/DomainGovernedArtifact])
+    (:primary-key :crop-support-service-coordination/entityId)
+    (:required [:crop-support-service-coordination/entityId :crop-support-service-coordination/auditCode :crop-support-service-coordination/eventType :crop-support-service-coordination/governorId :crop-support-service-coordination/decisionRationale :crop-support-service-coordination/occurredAt :crop-support-service-coordination/isImmutable])
+    (:invariant "TreatmentAdvice isSealed must be true and no ActionType may transition a TreatmentAdvice to a final pesticide-application decision state.")
+    (:meaning "Governance boundary ensuring the actor never finalizes a pesticide-application decision autonomously."))
+
+  (class :crop-support-service-coordination/OperatorIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:crop-support-service-coordination/DomainGovernedArtifact])
+    (:primary-key :crop-support-service-coordination/entityId)
+    (:required [:crop-support-service-coordination/entityId :crop-support-service-coordination/operatorName :crop-support-service-coordination/licenseType :crop-support-service-coordination/licenseExpiryDate :crop-support-service-coordination/isVerified :crop-support-service-coordination/registeredAt])
+    (:invariant "ComplianceAuditEntry isImmutable must always be true; no update action may modify an existing audit entry.")
+    (:meaning "Structural invariant guaranteeing the compliance audit ledger is append-only and immutable."))
+
+  (relation :crop-support-service-coordination/serviceOrderHasFieldSurvey
+    (:from :crop-support-service-coordination/ServiceOrder)
+    (:to :crop-support-service-coordination/FieldSurvey)
+    (:foreign-key :crop-support-service-coordination/entityId))
+
+  (relation :crop-support-service-coordination/fieldSurveyYieldsTreatmentAdvice
+    (:from :crop-support-service-coordination/FieldSurvey)
+    (:to :crop-support-service-coordination/TreatmentAdvice)
+    (:foreign-key :crop-support-service-coordination/entityId))
+
+  (relation :crop-support-service-coordination/treatmentAdviceDrivesFieldWork
+    (:from :crop-support-service-coordination/TreatmentAdvice)
+    (:to :crop-support-service-coordination/FieldWorkRecord)
+    (:foreign-key :crop-support-service-coordination/entityId))
+
+  (relation :crop-support-service-coordination/fieldWorkRecordAuditedBy
+    (:from :crop-support-service-coordination/FieldWorkRecord)
+    (:to :crop-support-service-coordination/ComplianceAuditEntry)
+    (:foreign-key :crop-support-service-coordination/entityId))
+
+  (relation :crop-support-service-coordination/operatorIdentityPerformsFieldWork
+    (:from :crop-support-service-coordination/OperatorIdentity)
+    (:to :crop-support-service-coordination/FieldWorkRecord)
+    (:foreign-key :crop-support-service-coordination/entityId))
+
+  (action :crop-support-service-coordination/register-service-order
+    (:target :crop-support-service-coordination/ServiceOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new custom crop-support-service order and sets the isRegistered gate flag, enabling downstream operations."))
+
+  (action :crop-support-service-coordination/conduct-field-survey
+    (:target :crop-support-service-coordination/FieldSurvey)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a field and crop-condition survey including wind speed, soil moisture, and crop health flag assessment."))
+
+  (action :crop-support-service-coordination/seal-treatment-advice
+    (:target :crop-support-service-coordination/TreatmentAdvice)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seals a proposal-only treatment and scheduling recommendation, marking it as non-final for pesticide-application decisions."))
+
+  (action :crop-support-service-coordination/log-field-work-record
+    (:target :crop-support-service-coordination/FieldWorkRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a completed custom harvest, spray, or pest-control field work operation with acreage, hours, and compliance parameters."))
+
+  (action :crop-support-service-coordination/append-compliance-audit
+    (:target :crop-support-service-coordination/ComplianceAuditEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the append-only audit ledger recording a governance gate evaluation or decision."))
+
+  (action :crop-support-service-coordination/verify-operator-identity
+    (:target :crop-support-service-coordination/OperatorIdentity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies a licensed operator or applicator identity, confirming license validity and enabling field work participation."))
+
+)

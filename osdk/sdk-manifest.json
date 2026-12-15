@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-016-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic0161",
+  "ontologySha256": "3d4951228f40882d862c46a4f2c97b05a77022db9fcd7b71fd1a4bc9a8e1fffd",
+  "ontologyMetadataSha256": "0e89c483bd71cd63987012b409fc4f09decf4294e1e8261875982d9edeac4183",
+  "sdkTreeSha256": "3c36b7ae48cd946f767d802a20f9f1d649aef9da1c6e55bdaede78dc8c9a6530",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c7b740b0edd276febafd081f9708a8c03acea952ce1cdd7c08b19670ab787fc6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "953a6be23d03e74ccc14f424b172a4c56c62214881eedd6b53848cf6c0a199ea"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "fcee4e844e23756d724d8fb856037589ae2c22d1b6bd6c7ee8ea7533b89d7aff"
+    },
+    {
+      "path": "sdk/ontology/actions/appendComplianceAudit.ts",
+      "sha256": "9f381c396cc43d5a385ebf9445e51e3d0f39406c9dc8cde2d82a292235c5a562"
+    },
+    {
+      "path": "sdk/ontology/actions/conductFieldSurvey.ts",
+      "sha256": "a15d571edf73c04c2aeced80d6919929679989f459f8411a99a4924fb60cb4b3"
+    },
+    {
+      "path": "sdk/ontology/actions/logFieldWorkRecord.ts",
+      "sha256": "adfcb5404016ea5818c886f585c95f53b893769c91687a083cfc6fc8ad84ef0f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerServiceOrder.ts",
+      "sha256": "507171bdc96aeb81c56aa2b72d9c73023dcc99b878df232d66aa851a4b5f430e"
+    },
+    {
+      "path": "sdk/ontology/actions/sealTreatmentAdvice.ts",
+      "sha256": "78f205b7747fee46baeeccc4c01b108a69b939077f87d606855d69c59686045c"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyOperatorIdentity.ts",
+      "sha256": "92250569c0e669407db66338efa44dfe497c971867288d7fc9f4ae464fcb6325"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5eb52a21a2793d8ed8a16f913aa2238956cbee4120b1778d47b72a764e311600"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "663a3ca53b95c498384590f7c62ae872b894dc9015b7250ac4adcca16ede5dee"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceAuditEntry.ts",
+      "sha256": "89a34b50e4cf67fd5288463ae2f0a5df14cdef7d42a92e625bb4b54c4bb169cf"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldSurvey.ts",
+      "sha256": "b497ea7bc9c0ef52c40b8ce6c0eb47dd5a57702da7d896cd551755f2f59ee279"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldWorkRecord.ts",
+      "sha256": "2345246748dbe40402da508249fb127bb3fb6fb56d63702b0ba5b8e7a93e3367"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorIdentity.ts",
+      "sha256": "e931a68fe4990a831c6ff223de2fee3ab574d41f07b488551b32f5863660b0a6"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceOrder.ts",
+      "sha256": "27aba4b425aa3616801976ea4ace27e14ec2a5b8ef95537d85fac2ebe8f31a7e"
+    },
+    {
+      "path": "sdk/ontology/objects/TreatmentAdvice.ts",
+      "sha256": "562dbfc3ed507031cd894b495034e8c0e4e794298d54a6b60d39d9fc161cfe5a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
