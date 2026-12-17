@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TreatmentAdvice } from './TreatmentAdvice.js';
-import type { ComplianceAuditEntry } from './ComplianceAuditEntry.js';
-import type { OperatorIdentity } from './OperatorIdentity.js';
+import type { Isic0161SchemeEntry } from './Isic0161SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FieldWorkRecord {
+export namespace Isic0161Receipt {
   export type PropertyKeys =
-    | 'acreage'
-    | 'applicatorLicenseId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operationType'
-    | 'serviceHours'
-    | 'sprayerCalibrationVerified'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'workCode';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly auditEntries: ComplianceAuditEntry.ObjectSet;
-    readonly operatorIdentity: $SingleLinkAccessor<OperatorIdentity>;
-    readonly treatmentAdvice: $SingleLinkAccessor<TreatmentAdvice>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0161SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Acreage'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly acreage: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ApplicatorLicenseId'
-     */
-    readonly applicatorLicenseId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,12 +58,6 @@ export namespace FieldWorkRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -85,21 +70,39 @@ export namespace FieldWorkRecord {
     /**
      *   property status: active
      *
-     *   display name: 'OperationType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceHours'
+     *   display name: 'ReceiptId'
      */
-    readonly serviceHours: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SprayerCalibrationVerified'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sprayerCalibrationVerified: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,41 +118,41 @@ export namespace FieldWorkRecord {
     /**
      *   property status: active
      *
-     *   display name: 'WorkCode'
+     *   display name: 'VerifiedAt'
      */
-    readonly workCode: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FieldWorkRecord, FieldWorkRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0161Receipt, Isic0161Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldWorkRecord.Props = keyof FieldWorkRecord.Props,
-  > = $Osdk.Instance<FieldWorkRecord, OPTIONS, K>;
+    K extends keyof Isic0161Receipt.Props = keyof Isic0161Receipt.Props,
+  > = $Osdk.Instance<Isic0161Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldWorkRecord.Props = keyof FieldWorkRecord.Props,
+    K extends keyof Isic0161Receipt.Props = keyof Isic0161Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FieldWorkRecord extends $ObjectTypeDefinition {
+export interface Isic0161Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FieldWorkRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0161Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FieldWorkRecord.ObjectSet;
-    props: FieldWorkRecord.Props;
-    linksType: FieldWorkRecord.Links;
-    strictProps: FieldWorkRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FieldWorkRecord';
-    description: 'A logged record of custom harvest, spray, or pest-control field work performed under a service order.';
-    displayName: 'Field Work Record';
+    objectSet: Isic0161Receipt.ObjectSet;
+    props: Isic0161Receipt.Props;
+    linksType: Isic0161Receipt.Links;
+    strictProps: Isic0161Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0161Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0161.';
+    displayName: 'ISIC-0161 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,32 +160,24 @@ export interface FieldWorkRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<ComplianceAuditEntry, true>;
-      operatorIdentity: $ObjectMetadata.Link<OperatorIdentity, false>;
-      treatmentAdvice: $ObjectMetadata.Link<TreatmentAdvice, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic0161SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Acreage'
+       *   display name: 'CanonicalTargetId'
        */
-      acreage: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ApplicatorLicenseId'
-       */
-      applicatorLicenseId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,12 +193,6 @@ export interface FieldWorkRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,21 +205,39 @@ export interface FieldWorkRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperationType'
+       *   display name: 'OntologyVerificationState'
        */
-      operationType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceHours'
+       *   display name: 'ReceiptId'
        */
-      serviceHours: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SprayerCalibrationVerified'
+       *   display name: 'RepositoryAnchorId'
        */
-      sprayerCalibrationVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,25 +253,25 @@ export interface FieldWorkRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WorkCode'
+       *   display name: 'VerifiedAt'
        */
-      workCode: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FieldWorkRecord';
+    rid: 'ri.Isic0161Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FieldWorkRecord = {
+export const Isic0161Receipt = {
   type: 'object',
-  apiName: 'FieldWorkRecord',
+  apiName: 'Isic0161Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FieldWorkRecord',
+    rid: 'ri.Isic0161Receipt',
   },
-} satisfies FieldWorkRecord & { internalDoNotUseMetadata: { rid: string } } as FieldWorkRecord;
+} satisfies Isic0161Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0161Receipt;
